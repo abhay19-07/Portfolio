@@ -1,0 +1,227 @@
+/**
+ * Abhay's Portfolio Data Configuration
+ * Strictly verified data based on provided information.
+ * Edit this file to easily update projects, certificates, skills, or links in the future.
+ */
+
+const PORTFOLIO_DATA = {
+  personal: {
+    name: "Abhay",
+    fullName: "Abhay Koundal",
+    title: "B.Tech CSE (AI-ML) Student",
+    university: "Lovely Professional University (LPU), Phagwara",
+    course: "B.Tech CSE (AI-ML)",
+    semester: "2nd Semester",
+    expectedGraduation: "2029",
+    cgpa: "7.7/10",
+    introduction:
+      "I am Abhay, a passionate B.Tech CSE (AI-ML) student with a strong interest in technology and innovation. I enjoy learning new technologies, developing practical solutions, and continuously improving my technical skills for a future in Artificial Intelligence and Machine Learning.",
+    avatar: "assets/images/profile.jpg",
+    cvFile: "assets/docs/resume.pdf",
+    cvImage: "assets/images/abhay-cv.png"
+  },
+
+  socials: {
+    linkedin: "https://www.linkedin.com/in/abhay-koundal-6b9121386",
+    linkedinPost: "https://www.linkedin.com/posts/abhay-koundal-6b9121386_activity-7386353804797173760-TTea",
+    github: "https://github.com/abhay-koundal",
+    email: "abhay.koundal@example.com"
+  },
+
+  education: [
+    {
+      degree: "B.Tech Computer Science & Engineering (AI-ML)",
+      institution: "Lovely Professional University (LPU)",
+      location: "Phagwara, Punjab",
+      currentSemester: "2nd Semester",
+      expectedGraduation: "2029",
+      cgpa: "7.7 / 10",
+      highlights: [
+        "Focus on Artificial Intelligence & Machine Learning foundations",
+        "Active participation in campus technical activities & hackathons"
+      ]
+    }
+  ],
+
+  skills: [
+    {
+      name: "C++",
+      category: "Programming Language",
+      color: "#00599C",
+      glowColor: "rgba(0, 89, 156, 0.4)",
+      badge: "Core",
+      icon: "fa-solid fa-code"
+    },
+    {
+      name: "Python",
+      category: "Programming & AI",
+      color: "#3776AB",
+      glowColor: "rgba(55, 118, 171, 0.4)",
+      badge: "Core",
+      icon: "fa-brands fa-python"
+    },
+    {
+      name: "HTML",
+      category: "Web Development",
+      color: "#E34F26",
+      glowColor: "rgba(227, 79, 38, 0.4)",
+      badge: "Frontend",
+      icon: "fa-brands fa-html5"
+    },
+    {
+      name: "AI/ML",
+      category: "Specialization",
+      color: "#8B5CF6",
+      glowColor: "rgba(139, 92, 246, 0.45)",
+      badge: "Specialization",
+      icon: "fa-solid fa-brain"
+    },
+    {
+      name: "Java",
+      category: "Object-Oriented Programming",
+      color: "#ED8B00",
+      glowColor: "rgba(237, 139, 0, 0.4)",
+      badge: "OOP",
+      icon: "fa-brands fa-java"
+    },
+    {
+      name: "C",
+      category: "Systems Programming",
+      color: "#60A5FA",
+      glowColor: "rgba(96, 165, 250, 0.4)",
+      badge: "Foundations",
+      icon: "fa-solid fa-terminal"
+    }
+  ],
+
+  experience: [
+    {
+      title: "Python CDP Project / Teaching Experience",
+      role: "Python Instructor & Project Contributor",
+      organization: "Aptech Infinity Education",
+      location: "Kangra (H.P.)",
+      date: "20 July 2026",
+      description:
+        "Worked on a Python-related CDP project involving teaching Python to school students. Visited the school and educated students on the fundamentals of the Python programming language while encouraging and motivating them to develop programming skills.",
+      certificateImage: "assets/images/cert-python-teaching.jpg",
+      certificateTitle: "School Python Teaching CDP Certification - Aptech Infinity Education"
+    }
+  ],
+
+  certificates: [
+    {
+      id: "cert-python-cdp",
+      title: "Python CDP Project & Teaching Certification",
+      issuer: "Aptech Infinity Education Kangra",
+      date: "20 July 2026",
+      location: "Kangra, H.P.",
+      image: "assets/images/cert-python-teaching.jpg",
+      summary:
+        "Recognition for visiting school and teaching students Python programming, motivating next-gen learners in computational thinking.",
+      tags: ["Python", "Teaching", "CDP Project"]
+    },
+    {
+      id: "cert-copilot",
+      title: "Introduction to Prompt Engineering with GitHub Copilot",
+      issuer: "Microsoft & Simplilearn SkillUp",
+      date: "21 Oct 2025",
+      image: "assets/images/cert-copilot.jpg",
+      summary:
+        "Course completion demonstrating initiative and dedication to mastering AI-assisted software development and prompt engineering techniques.",
+      tags: ["Prompt Engineering", "GitHub Copilot", "Microsoft", "AI"]
+    }
+  ],
+
+  projects: [
+    {
+      id: "smart-helmet",
+      title: "Smart Helmet",
+      status: "COMPLETED",
+      statusType: "completed",
+      description: "I created this project during my first semester.",
+      tags: ["First Semester Project", "Hardware / IoT", "Safety Tech"],
+      icon: "fa-solid fa-helmet-safety",
+      accent: "#00f2fe"
+    },
+    {
+      id: "java-calculator",
+      title: "Java Calculator",
+      status: "IN PROGRESS",
+      statusType: "in-progress",
+      technology: "Java",
+      description: "I am currently developing a calculator using Java.",
+      tags: ["Java", "OOP", "Application"],
+      icon: "fa-solid fa-calculator",
+      accent: "#f59e0b"
+    },
+    {
+      id: "recommendation-system",
+      title: "Recommendation System",
+      status: "IN PROGRESS",
+      statusType: "in-progress",
+      area: "AI/ML",
+      description: "I am currently developing a recommendation system.",
+      tags: ["AI/ML", "Machine Learning", "Algorithms"],
+      icon: "fa-solid fa-diagram-project",
+      accent: "#a855f7"
+    }
+  ],
+
+  achievements: [
+    {
+      title: "Hackathon Participation",
+      event: "College / Technical Hackathon",
+      period: "1st Semester",
+      description:
+        "Participated in a hackathon during my first semester, collaborating to solve technical problems under time constraints.",
+      icon: "fa-solid fa-trophy"
+    }
+  ],
+
+  strengths: [
+    {
+      title: "Adaptable",
+      tagline: "Agile & Resilient",
+      description: "Comfortable adjusting to new situations, technologies, and challenges.",
+      icon: "fa-solid fa-arrows-spin",
+      accent: "cyan"
+    },
+    {
+      title: "Leadership",
+      tagline: "Initiative & Coordination",
+      description: "Able to take initiative, coordinate with others, and take responsibility.",
+      icon: "fa-solid fa-users-gear",
+      accent: "blue"
+    },
+    {
+      title: "Creative Mindset",
+      tagline: "Innovative Thinking",
+      description: "Enjoys thinking differently and finding creative approaches to problems.",
+      icon: "fa-solid fa-lightbulb",
+      accent: "violet"
+    }
+  ],
+
+  goals: {
+    shortTerm: {
+      title: "Short-Term Goal",
+      focus: "Industry Foundation & Skill Application",
+      description:
+        "Secure a good job where I can apply my technical skills, gain industry experience, and continue learning.",
+      badge: "Target: Early Career"
+    },
+    longTerm: {
+      title: "Long-Term Goal",
+      focus: "Tech Innovation & Entrepreneurship",
+      description:
+        "Build my own successful business by combining technology, creativity, and entrepreneurial thinking.",
+      badge: "Target: Founder / Enterprise"
+    },
+    progression: [
+      { step: "01", label: "Learning", detail: "AI/ML & Core CS mastery at LPU" },
+      { step: "02", label: "Experience", detail: "Hands-on projects & technical contributions" },
+      { step: "03", label: "Career", detail: "Industry role & applying high-impact engineering" },
+      { step: "04", label: "Entrepreneurship", detail: "Founding a tech-driven venture" }
+    ]
+  }
+};

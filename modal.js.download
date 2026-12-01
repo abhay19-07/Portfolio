@@ -1,0 +1,141 @@
+/**
+ * Modal & Lightbox System for Certificates & CV Viewing
+ */
+
+const ModalManager = {
+  activeModal: null,
+
+  init() {
+    this.bindEvents();
+  },
+
+  bindEvents() {
+    // Close modal on click of backdrop or close button
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('[data-modal-close]') || e.target.closest('[data-modal-close]')) {
+        this.closeActiveModal();
+      } else if (e.target.classList.contains('modal-backdrop')) {
+        this.closeActiveModal();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.activeModal) {
+        this.closeActiveModal();
+      }
+    });
+  },
+
+  openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+
+    this.closeActiveModal();
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    this.activeModal = modal;
+
+    // Focus first interactive element
+    const focusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (focusable) {
+      focusable.focus();
+    }
+  },
+
+  closeActiveModal() {
+    if (!this.activeModal) return;
+    this.activeModal.classList.remove('active');
+    document.body.style.overflow = '';
+    this.activeModal = null;
+  },
+
+  // Open Certificate Lightbox with specific data
+  openCertificateLightbox(certData) {
+    const modal = document.getElementById('cert-modal');
+    if (!modal) return;
+
+    const imgEl = modal.querySelector('#cert-modal-img');
+    const titleEl = modal.querySelector('#cert-modal-title');
+    const issuerEl = modal.querySelector('#cert-modal-issuer');
+    const dateEl = modal.querySelector('#cert-modal-date');
+    const tagsEl = modal.querySelector('#cert-modal-tags');
+    const downloadBtn = modal.querySelector('#cert-modal-download');
+    const newTabBtn = modal.querySelector('#cert-modal-newtab');
+
+    if (imgEl) {
+      imgEl.src = certData.image;
+      imgEl.alt = certData.title;
+    }
+    if (titleEl) titleEl.textContent = certData.title;
+    if (issuerEl) issuerEl.textContent = certData.issuer || '';
+    if (dateEl) dateEl.textContent = certData.date || '';
+
+    if (tagsEl) {
+      tagsEl.innerHTML = '';
+      if (certData.tags && certData.tags.length) {
+        certData.tags.forEach(tag => {
+          const span = document.createElement('span');
+          span.className = 'cyber-tag';
+          span.textContent = tag;
+          tagsEl.appendChild(span);
+        });
+      }
+    }
+
+    if (downloadBtn) {
+      downloadBtn.href = certData.image;
+      downloadBtn.download = `${certData.title.replace(/\s+/g, '_')}_Certificate.jpg`;
+    }
+
+    if (newTabBtn) {
+      newTabBtn.href = certData.image;
+    }
+
+    this.openModal('cert-modal');
+  },
+
+  // Open CV Modal
+  openCvModal() {
+    const modal = document.getElementById('cv-modal');
+    if (!modal) return;
+
+    const cvImg = modal.querySelector('#cv-modal-preview-img');
+    const downloadBtn = modal.querySelector('#cv-modal-download');
+    const newTabBtn = modal.querySelector('#cv-modal-newtab');
+
+    const pdfSource = PORTFOLIO_DATA.personal.cvFile || "assets/docs/resume.pdf";
+    const imageSource = PORTFOLIO_DATA.personal.cvImage || "assets/images/abhay-cv.png";
+    
+    if (cvImg) {
+      cvImg.src = imageSource;
+      cvImg.style.display = 'block';
+    }
+
+    if (downloadBtn) {
+      downloadBtn.href = pdfSource;
+      downloadBtn.download = 'Abhay_Resume.pdf';
+    }
+
+    if (newTabBtn) {
+      newTabBtn.href = pdfSource;
+    }
+
+    this.openModal('cv-modal');
+  },
+
+  // Direct Download Trigger
+  downloadResume() {
+    const pdfSource = PORTFOLIO_DATA.personal.cvFile || "assets/docs/resume.pdf";
+    const link = document.createElement('a');
+    link.href = pdfSource;
+    link.download = 'Abhay_Resume.pdf';
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+};
+
+window.ModalManager = ModalManager;

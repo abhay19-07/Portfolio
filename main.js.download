@@ -1,0 +1,300 @@
+/**
+ * Main Application Logic for Abhay's Portfolio
+ * - Particle Background Network Canvas
+ * - 3D Tilt Card Effects
+ * - Scrollspy & Active Navigation
+ * - Mobile Drawer Menu
+ * - Intersection Observer Scroll Reveals
+ * - Interactive Contact Form & Clipboard Helpers
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  ModalManager.init();
+  initParticleCanvas();
+  initNavigation();
+  initScrollSpy();
+  initScrollAnimations();
+  init3DTilt();
+  initContactForm();
+});
+
+/* ==========================================================================
+   Interactive Particle & Cyber Constellation Canvas
+   ========================================================================== */
+function initParticleCanvas() {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  let particles = [];
+  
+  // Responsive particle density
+  const getParticleCount = () => (window.innerWidth < 768 ? 24 : 48);
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.radius = Math.random() * 1.6 + 0.8;
+      this.alpha = Math.random() * 0.5 + 0.2;
+      this.color = Math.random() > 0.4 ? 'rgba(0, 242, 254, ' : 'rgba(139, 92, 246, ';
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0) this.x = width;
+      if (this.x > width) this.x = 0;
+      if (this.y < 0) this.y = height;
+      if (this.y > height) this.y = 0;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `${this.color}${this.alpha})`;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = 'rgba(0, 242, 254, 0.4)';
+      ctx.fill();
+    }
+  }
+
+  const count = getParticleCount();
+  for (let i = 0; i < count; i++) {
+    particles.push(new Particle());
+  }
+
+  function connectParticles() {
+    const maxDist = 130;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.15;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  let animationFrame;
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+
+    connectParticles();
+    animationFrame = requestAnimationFrame(animate);
+  }
+
+  // Respect prefers-reduced-motion
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate();
+  }
+}
+
+/* ==========================================================================
+   Navigation & Mobile Menu
+   ========================================================================== */
+function initNavigation() {
+  const navbar = document.querySelector('.navbar');
+  const toggleBtn = document.getElementById('nav-toggle-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  // Sticky Navbar Glass Effect on Scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile Menu Toggle
+  if (toggleBtn && mobileMenu) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', isOpen);
+      toggleBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // Auto-close on link click
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  }
+}
+
+/* ==========================================================================
+   Scrollspy (Highlight Active Section in Navigation)
+   ========================================================================== */
+function initScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollPosition = window.pageYOffset + 140;
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   Intersection Observer (Scroll Reveal Animations)
+   ========================================================================== */
+function initScrollAnimations() {
+  const elements = document.querySelectorAll('.reveal-on-scroll');
+  if (!elements.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  elements.forEach(el => observer.observe(el));
+}
+
+/* ==========================================================================
+   Interactive 3D Card Tilt on Mouse Move
+   ========================================================================== */
+function init3DTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth < 1024) return; // Only enable tilt on desktop
+
+  const tiltCards = document.querySelectorAll('.project-card, .avatar-container, .education-card');
+
+  tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    });
+  });
+}
+
+/* ==========================================================================
+   Contact Form & Feedback Toast
+   ========================================================================== */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('form-feedback');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill out all fields.');
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        form.reset();
+
+        if (feedback) {
+          feedback.innerHTML = `<strong>Thank you, ${name}!</strong> Your message has been prepared. This is a front-end demonstration; you can also reach Abhay directly via <a href="mailto:${PORTFOLIO_DATA.socials.email}" style="color: var(--cyan-primary); text-decoration: underline;">Email</a> or <a href="${PORTFOLIO_DATA.socials.linkedin}" target="_blank" style="color: var(--cyan-primary); text-decoration: underline;">LinkedIn</a>.`;
+          feedback.className = 'form-feedback success';
+          feedback.style.display = 'block';
+
+          setTimeout(() => {
+            feedback.style.display = 'none';
+          }, 8000);
+        }
+      }, 900);
+    });
+  }
+}
+
+// Global triggers for modal actions
+window.openCertificate = function(id) {
+  const cert = PORTFOLIO_DATA.certificates.find(c => c.id === id);
+  if (cert) {
+    ModalManager.openCertificateLightbox(cert);
+  }
+};
+
+window.openExperienceCert = function() {
+  const expCert = {
+    title: PORTFOLIO_DATA.experience[0].certificateTitle,
+    issuer: PORTFOLIO_DATA.experience[0].organization + " - " + PORTFOLIO_DATA.experience[0].location,
+    date: PORTFOLIO_DATA.experience[0].date,
+    image: PORTFOLIO_DATA.experience[0].certificateImage,
+    tags: ["Python Teaching", "School Visit", "CDP Project", "Kangra H.P."]
+  };
+  ModalManager.openCertificateLightbox(expCert);
+};
